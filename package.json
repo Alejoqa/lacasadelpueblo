@@ -1,0 +1,13 @@
+{
+  "name": "lacasadelpueblo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "entrar": "cf auth login",
+    "probar": "cf deploy ./sitio --dry-run",
+    "publicar": "cf deploy ./sitio"
+  },
+  "devDependencies": {
+    "cf": "^1.4.0"
+  }
+}

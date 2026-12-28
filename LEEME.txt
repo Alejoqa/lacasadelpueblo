@@ -1,0 +1,42 @@
+PÁGINA WEB LA CASA DEL PUEBLO (lacasadelpueblo.co)
+Se publica en Cloudflare con su CLI (cf).
+
+QUÉ HAY EN ESTA CARPETA
+- sitio: la página completa (index.html, fonts, media, _redirects). Es lo que se publica.
+- cloudflare.config.ts: le dice a Cloudflare el nombre del proyecto (lacasadelpueblo)
+  y los dominios lacasadelpueblo.co y www.lacasadelpueblo.co.
+- package.json: instala el CLI de Cloudflare y trae los atajos para publicar.
+- supabase-configuracion.sql: script de la base de datos de cuentas. No se publica.
+- .cloudflare: carpeta que crea el CLI al publicar. Se puede ignorar.
+
+PASO 1, UNA SOLA VEZ: PASAR EL DOMINIO A CLOUDFLARE
+En Hostinger, en el dominio lacasadelpueblo.co, cambia los nameservers por estos dos:
+  dell.ns.cloudflare.com
+  watson.ns.cloudflare.com
+Cloudflare te avisa por correo cuando el dominio queda activo (normalmente en unas horas).
+En Cloudflare, en DNS del dominio, borra los registros A o CNAME de lacasadelpueblo.co
+y de www si aparecen, porque el CLI crea los suyos.
+
+PASO 2, UNA SOLA VEZ: PREPARAR EL COMPUTADOR
+Necesitas Node.js. En la Terminal escribe: node -v
+Si no sale un número, instala la versión LTS desde nodejs.org.
+Luego, en la Terminal:
+  cd ~/Documents/"Página web LCDP"
+  npm install
+  npx cf auth login
+El último comando abre el navegador para que entres a tu cuenta de Cloudflare y apruebes.
+
+PASO 3, CADA VEZ QUE CAMBIE LA PÁGINA: PUBLICAR
+En la Terminal:
+  cd ~/Documents/"Página web LCDP"
+  npx cf deploy ./sitio
+Para revisar sin publicar: npx cf deploy ./sitio --dry-run
+
+CUENTAS DE LOS LOCALES (SUPABASE)
+La página ya está conectada al proyecto "lacasadelpueblo" de Supabase (desde el 28 dic 2026).
+Los datos de cada local viven allá: lo que un local edita se ve de una vez, sin volver a publicar.
+- Panel de la página: lacasadelpueblo.co/#editar
+- Crear la cuenta de un local: en supabase.com, proyecto lacasadelpueblo, Authentication, Users,
+  Add user, Create new user, con su correo, una contraseña temporal y Auto Confirm activado.
+  Luego en el panel de la página, en "Quién edita cada local", le asignas su local.
+- Solo hay que volver a publicar con npx cf deploy ./sitio cuando cambie el diseño o el código.
